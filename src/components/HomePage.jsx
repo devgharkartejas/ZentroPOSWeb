@@ -28,10 +28,17 @@ import {
   Menu,
   X,
   Laptop,
+  Check,
+  HelpCircle,
+  Mail,
+  Phone,
+  MapPin,
+  MessageCircle,
 } from 'lucide-react';
 import { CONTACT_INFO, TRUST_STATS } from '../data/siteData';
 import { navigate } from '../utils/router';
 import SiteFooter from './SiteFooter';
+import BookDemoModal from './BookDemoModal';
 
 const WORKFLOW_STEPS = [
   {
@@ -81,6 +88,22 @@ const WORKFLOW_STEPS = [
   },
 ];
 
+const BEFORE_ITEMS = [
+  'Handwritten KOTs and shouted orders — mistakes at rush hour',
+  'Slow manual billing and confusion between counter and kitchen',
+  'No live stock visibility — dishes sold out without staff knowing',
+  'Day-end totals tallied by hand, cash and UPI never quite matching',
+  'No clear audit trail for discounts, cancelled bills, or reopened receipts',
+];
+
+const AFTER_ITEMS = [
+  'Orders punched in seconds, KOTs auto-routed to the kitchen display',
+  'Counter, Captain, and Kitchen stay synced in real time across devices',
+  'Live dish stock updates automatically when orders are served',
+  'Day-end summary ready — cash, UPI, and GST tallied accurately',
+  'Live reports show top dishes, low stock, and full staff audit logs',
+];
+
 const OUTLET_TYPES = [
   { icon: UtensilsCrossed, name: 'Fine Dining & Restaurants', desc: 'Table management, split/merge bills & captain floor flow' },
   { icon: Coffee, name: 'Cafes & Coffee Shops', desc: 'Fast counter billing, beverage modifiers & quick takeaway' },
@@ -94,42 +117,50 @@ const CORE_FEATURES = [
   {
     icon: Receipt,
     title: 'Fast GST-Ready Billing',
-    desc: 'Create dine-in or takeaway bills in seconds. Supports Cash, UPI, Card, partial split payments, and custom thermal receipts.',
+    desc: 'Create dine-in or takeaway bills in seconds. Supports Cash, UPI, partial split payments, and configurable 5% GST.',
+    points: ['Quick Takeaway & Dine-In', 'Split by Item or Equal Share', 'Merge Friend / Group Tables'],
   },
   {
     icon: Smartphone,
     title: 'Captain / Waiter Table App',
-    desc: 'Waiters take table-wise orders on any phone or tablet, view live kitchen readiness, and serve faster without running to the counter.',
+    desc: 'Waiters take table-wise orders on any phone or tablet, view live kitchen readiness, and serve faster.',
+    points: ['Half / Full Portion Support', 'Cooking Notes per Dish', 'Instant Ready-to-Serve Alerts'],
   },
   {
     icon: ChefHat,
     title: 'Smart Kitchen Display (KDS)',
-    desc: 'Separates new add-on items from existing cooking batches with independent prep timers and instant Sold-Out controls.',
+    desc: 'Separates new add-on items from existing cooking batches with independent prep timers and Sold-Out toggles.',
+    points: ['Audio Chime on New KOT', '10m / 15m / 25m Prep Timers', 'One-Tap Sold Out Control'],
   },
   {
     icon: ShieldCheck,
     title: 'Role-Locked Staff PINs',
-    desc: 'Separate PIN-protected screens for Manager, Kitchen, Waiter, and Owner so staff only see what they need.',
+    desc: 'Separate PIN-protected screens for Manager, Kitchen, Captain, and Owner so staff only see what they need.',
+    points: ['Separate PIN per Role', 'Mandatory Discount Reasons', 'Full Reopened-Bill Audit Log'],
   },
   {
     icon: Package,
     title: 'Inventory & Low-Stock Alerts',
     desc: 'Auto-deducts plate stock on serve, alerts when items run low, and blocks zero-stock dishes across all terminals.',
+    points: ['Auto Stock Deduction', 'Low-Stock Warning Badges', 'Instant Owner Restock'],
   },
   {
     icon: BarChart3,
     title: 'Reports & Day Closing',
-    desc: 'Track Cash vs. UPI collections, GST breakdowns, top dishes, cancelled/reopened bills, and full staff audit trails.',
+    desc: 'Track Cash vs. UPI collections, GST breakdowns, top-selling dishes, and Z-Report day closing in real time.',
+    points: ['Cash vs. UPI Breakdown', 'Top Dishes & Categories', 'CSV / Printable Day Summary'],
   },
   {
     icon: Printer,
     title: 'Custom Branded Receipts',
-    desc: 'Configure restaurant name, GSTIN, address, and footer message on your 58mm/80mm thermal receipts with live preview.',
+    desc: 'Configure restaurant name, tagline, GSTIN, address, and footer message on thermal receipts with live preview.',
+    points: ['58mm & 80mm Print Ready', 'Editable GSTIN & Header', 'Live Receipt Preview'],
   },
   {
     icon: Lock,
-    title: 'Guided Demo Access',
-    desc: 'Explore DineOne with a guided walkthrough tailored for your restaurant counter, kitchen, and floor staff.',
+    title: 'Guided Demo & Onboarding',
+    desc: 'Book a personalized walkthrough tailored to your menu, tables, and staff workflow before going live.',
+    points: ['Menu & Price Setup Help', 'Staff PIN Training', 'Direct WhatsApp Support'],
   },
 ];
 
@@ -143,28 +174,45 @@ const DEVICES = [
 
 const FAQS = [
   {
-    q: 'How do I get access to the DineOne live demo?',
-    a: 'Submit your restaurant details in the Request a Private Demo form below or message us on WhatsApp. Our onboarding team will create your personal Client ID & Password for a private 7-day trial.',
+    q: 'What is DineOne POS?',
+    a: 'DineOne is a cloud-based restaurant POS and billing platform that connects your Counter Billing, Captain/Waiter Table App, Kitchen Display (KDS/KOT), Inventory, and Owner Analytics in one unified system.',
   },
   {
-    q: 'Can visitors open the demo directly from this website?',
-    a: 'No. To protect client configurations and keep trial environments private, demo access is provisioned individually with your own Client ID and Password.',
+    q: 'Will DineOne work for a small restaurant, cafe, or food truck?',
+    a: 'Yes! DineOne works seamlessly for single-counter cafes, food trucks, bakeries, QSRs, and full-service dine-in restaurants. You can start with one billing screen and add Captain or Kitchen screens anytime.',
   },
   {
-    q: 'What devices does DineOne support?',
-    a: 'DineOne runs smoothly in any modern browser on Windows PCs, laptops, Android tablets, iPads, and smartphones—no expensive proprietary hardware required.',
+    q: 'Can I use DineOne on Android, iPad, or Windows?',
+    a: 'Yes. DineOne runs in any modern browser across Windows PCs, laptops, Android tablets, iPads, and smartphones—no expensive proprietary hardware lock-in.',
   },
   {
-    q: 'How long is the trial and what happens after it ends?',
-    a: 'Every approved restaurant receives a 7-day guided software trial with full role screens (Counter, Captain, Kitchen, Owner). Our team can extend or pause access anytime on request.',
+    q: 'What is the price of DineOne?',
+    a: 'Subscriptions start at ₹499/month or ₹4,999/year (2 months free) with a one-time onboarding & menu setup fee of ₹1,500–₹2,000.',
+  },
+  {
+    q: 'Is KOT (Kitchen Order Ticket) & Kitchen Display supported?',
+    a: 'Yes. Orders punched by your Captain or Counter Manager appear immediately on the Kitchen Display with audio alerts, prep timers, new add-on batch separation, and one-tap Sold-Out toggles.',
+  },
+  {
+    q: 'Does DineOne make GST bills and track Cash vs. UPI?',
+    a: 'Yes. DineOne generates GST-ready thermal receipts with your GSTIN, supports split and merged bills, partial Cash + UPI settlements, and full Day Closing Z-Reports.',
+  },
+  {
+    q: 'Can I run multiple terminals like Counter, Captain, and Kitchen together?',
+    a: 'Yes. Your Counter Manager, Waiters/Captains, Kitchen staff, and Owner can each open their PIN-locked terminal screen simultaneously on separate devices.',
+  },
+  {
+    q: 'Can I update my menu items, prices, and stock anytime?',
+    a: 'Yes. Owners can add new dishes, upload photos, change Half/Full prices, and restock inventory from the Admin panel, updating all staff screens instantly.',
   },
 ];
 
 export default function HomePage() {
   const [activeStep, setActiveStep] = useState(0);
   const [playing, setPlaying] = useState(true);
-  const [openFaq, setOpenFaq] = useState(0);
+  const [openFaq, setOpenFaq] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [bookDemoOpen, setBookDemoOpen] = useState(false);
   const [recipient, setRecipient] = useState(CONTACT_INFO.phones[0]);
   const [demoForm, setDemoForm] = useState({ name: '', outlet: '', phone: '', city: '' });
 
@@ -176,7 +224,6 @@ export default function HomePage() {
     return () => clearInterval(timer);
   }, [playing]);
 
-  // RoyalPOS-style smooth scroll-reveal animations
   useEffect(() => {
     const els = document.querySelectorAll('.gc-reveal');
     if (!('IntersectionObserver' in window)) {
@@ -220,22 +267,22 @@ export default function HomePage() {
 
           <nav className="hidden lg:flex items-center gap-6 text-sm font-semibold text-[#dce8dd]">
             <a href="#features" className="hover:text-white transition">Features</a>
-            <a href="#workflow" className="hover:text-white transition">Live Flow</a>
-            <a href="#outlets" className="hover:text-white transition">Outlets</a>
-            <a href="#devices" className="hover:text-white transition">Devices</a>
+            <a href="#outlets" className="hover:text-white transition">Industries</a>
             <button onClick={() => navigate('/pricing')} className="hover:text-white transition cursor-pointer">
               Pricing
             </button>
             <a href="#faq" className="hover:text-white transition">FAQ</a>
+            <a href="#about" className="hover:text-white transition">About</a>
+            <a href="#contact" className="hover:text-white transition">Contact</a>
           </nav>
 
           <div className="flex items-center gap-2">
-            <a
-              href="#contact"
-              className="hidden sm:inline-flex px-4 py-2 rounded-xl gc-btn-orange text-xs sm:text-sm font-bold items-center gap-1.5 gc-pulse-cta"
+            <button
+              onClick={() => setBookDemoOpen(true)}
+              className="hidden sm:inline-flex px-4 py-2 rounded-xl gc-btn-orange text-xs sm:text-sm font-bold items-center gap-1.5 cursor-pointer"
             >
               Book Demo <ArrowRight className="w-3.5 h-3.5" />
-            </a>
+            </button>
             <button
               onClick={() => setMobileMenuOpen((v) => !v)}
               className="lg:hidden p-2 rounded-xl bg-white/10 hover:bg-white/20 cursor-pointer"
@@ -246,13 +293,10 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Mobile / Tablet Drawer */}
         {mobileMenuOpen && (
           <div className="lg:hidden mt-3 pt-3 border-t border-[#2c6450] flex flex-col gap-2 text-sm font-semibold text-[#dce8dd] gc-animate-in">
             <a href="#features" onClick={() => setMobileMenuOpen(false)} className="py-2 px-2 rounded-lg hover:bg-white/10">Features</a>
-            <a href="#workflow" onClick={() => setMobileMenuOpen(false)} className="py-2 px-2 rounded-lg hover:bg-white/10">Live Flow</a>
-            <a href="#outlets" onClick={() => setMobileMenuOpen(false)} className="py-2 px-2 rounded-lg hover:bg-white/10">Outlets</a>
-            <a href="#devices" onClick={() => setMobileMenuOpen(false)} className="py-2 px-2 rounded-lg hover:bg-white/10">Supported Devices</a>
+            <a href="#outlets" onClick={() => setMobileMenuOpen(false)} className="py-2 px-2 rounded-lg hover:bg-white/10">Industries</a>
             <button
               onClick={() => {
                 setMobileMenuOpen(false);
@@ -263,13 +307,17 @@ export default function HomePage() {
               Pricing
             </button>
             <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="py-2 px-2 rounded-lg hover:bg-white/10">FAQ</a>
-            <a
-              href="#contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="mt-1 py-2.5 px-4 rounded-xl gc-btn-orange text-center text-xs font-bold"
+            <a href="#about" onClick={() => setMobileMenuOpen(false)} className="py-2 px-2 rounded-lg hover:bg-white/10">About</a>
+            <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="py-2 px-2 rounded-lg hover:bg-white/10">Contact</a>
+            <button
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setBookDemoOpen(true);
+              }}
+              className="mt-1 py-2.5 px-4 rounded-xl gc-btn-orange text-center text-xs font-bold cursor-pointer"
             >
               Book Demo
-            </a>
+            </button>
           </div>
         )}
       </header>
@@ -279,9 +327,9 @@ export default function HomePage() {
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 pb-12 sm:pb-16 gc-animate-in">
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-6 space-y-5 sm:space-y-6 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#edf4eb] border border-[#d9e3d7] text-[#175540] text-xs font-bold">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-                All-in-One POS for Restaurants, Cafes, QSRs &amp; Cloud Kitchens
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#edf4eb] border border-[#c8dac5] text-[#124b39] text-xs font-bold">
+                <UtensilsCrossed className="w-3.5 h-3.5 text-[#dd651f]" />
+                <span>All-in-One POS for Restaurants, Cafes, QSRs &amp; Cloud Kitchens</span>
               </div>
 
               <h1 className="text-3xl sm:text-4xl xl:text-5xl font-extrabold text-[#183e31] leading-[1.15] tracking-tight">
@@ -295,12 +343,12 @@ export default function HomePage() {
               </p>
 
               <div className="flex flex-col sm:flex-row justify-center lg:justify-start gap-3">
-                <a
-                  href="#contact"
-                  className="px-6 py-3.5 rounded-xl gc-btn-orange font-bold text-sm inline-flex items-center justify-center gap-2"
+                <button
+                  onClick={() => setBookDemoOpen(true)}
+                  className="px-6 py-3.5 rounded-xl gc-btn-orange font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
                   Book Demo <ArrowRight className="w-4 h-4" />
-                </a>
+                </button>
                 <button
                   onClick={() => navigate('/pricing')}
                   className="px-6 py-3.5 rounded-xl bg-white border border-[#dce2da] text-[#183e31] font-bold text-sm hover:border-[#175540] transition cursor-pointer"
@@ -327,7 +375,7 @@ export default function HomePage() {
               <div className="gc-card p-4 sm:p-6 bg-white shadow-xl border-2 border-[#d9e3d7] space-y-4 sm:space-y-5 gc-float">
                 <div className="flex items-center justify-between border-b border-[#edf4eb] pb-3">
                   <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-600" />
                     <span className="text-xs font-bold text-[#183e31]">DineOne Live Sync Architecture</span>
                   </div>
                   <span className="px-2.5 py-0.5 rounded-full bg-[#edf4eb] text-[#175540] text-[11px] font-bold">
@@ -335,7 +383,6 @@ export default function HomePage() {
                   </span>
                 </div>
 
-                {/* Connected Nodes */}
                 <div className="grid grid-cols-3 gap-2 sm:gap-3 items-center text-center">
                   <div className="p-2.5 sm:p-3 rounded-xl bg-[#f7f8f4] border border-[#dce2da] space-y-1.5">
                     <div className="w-8 h-8 sm:w-9 sm:h-9 mx-auto rounded-lg bg-[#edf4eb] text-[#175540] grid place-items-center">
@@ -364,7 +411,6 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                {/* Sample Live Ticket */}
                 <div className="rounded-xl bg-[#f7f8f4] border border-[#dce2da] p-3 flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3 min-w-0">
                     <img
@@ -387,106 +433,135 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Trust Metrics Strip */}
+          {/* Trust Highlights Strip */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-10 sm:mt-12">
             {TRUST_STATS.map((stat, i) => (
               <div key={stat.label} className={`gc-card p-4 text-center gc-reveal gc-delay-${i + 1}`}>
-                <p className="text-2xl sm:text-3xl font-extrabold text-[#175540]">{stat.value}</p>
+                <p className="text-xl sm:text-2xl font-extrabold text-[#175540]">{stat.value}</p>
                 <p className="text-[11px] sm:text-xs text-[#66726b] font-semibold mt-1">{stat.label}</p>
               </div>
             ))}
           </div>
         </section>
 
-        {/* Outlet Types */}
-        <section id="outlets" className="bg-white border-y border-[#dce2da] py-12 sm:py-14">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-            <div className="text-center max-w-2xl mx-auto space-y-2 gc-reveal">
-              <span className="px-3 py-1 rounded-full bg-[#edf4eb] text-[#175540] text-xs font-bold">
-                Industry-Ready Workflows
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#183e31]">
-                Built for Every Type of Food &amp; Beverage Outlet
+        {/* RoyalPOS-Style BEFORE & AFTER Comparison Section */}
+        <section className="bg-white border-y border-[#dce2da] py-14 sm:py-16 gc-reveal">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div className="text-center max-w-2xl mx-auto space-y-2">
+              <p className="text-xs font-extrabold tracking-widest uppercase text-[#175540]">BEFORE &amp; AFTER</p>
+              <h2 className="text-2xl sm:text-4xl font-extrabold text-[#183e31] tracking-tight">
+                A Day at the Counter, Before &amp; After DineOne
               </h2>
               <p className="text-xs sm:text-sm text-[#66726b]">
-                Flexible workflows tailored for dine-in restaurants, cafes, quick-service counters, and cloud kitchens.
+                Same kitchen, same staff — a very different day once the billing and KOT flow just works.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-              {OUTLET_TYPES.map((o, idx) => {
-                const Icon = o.icon;
-                return (
-                  <div
-                    key={o.name}
-                    className={`gc-card gc-card-hover p-5 bg-[#f7f8f4] flex items-start gap-4 gc-reveal gc-delay-${(idx % 3) + 1}`}
-                  >
-                    <div className="w-11 h-11 rounded-xl bg-[#edf4eb] text-[#175540] grid place-items-center shrink-0">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-base text-[#183e31]">{o.name}</h3>
-                      <p className="text-xs text-[#66726b] mt-1 leading-relaxed">{o.desc}</p>
-                    </div>
-                  </div>
-                );
-              })}
+            <div className="grid md:grid-cols-2 gap-6">
+              {/* BEFORE */}
+              <div className="rounded-2xl border border-[#e7e2df] bg-[#faf9f8] p-6 sm:p-7 space-y-4">
+                <span className="inline-block px-3 py-1 rounded-full bg-red-100 text-red-700 text-[11px] font-extrabold tracking-wider uppercase">
+                  BEFORE
+                </span>
+                <ul className="space-y-3.5 text-xs sm:text-sm text-[#3d4a42]">
+                  {BEFORE_ITEMS.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <X className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* AFTER */}
+              <div className="rounded-2xl border-2 border-[#a9d4c2] bg-white p-6 sm:p-7 space-y-4 shadow-sm">
+                <span className="inline-block px-3 py-1 rounded-full bg-[#e3f4ec] text-[#175540] text-[11px] font-extrabold tracking-wider uppercase">
+                  AFTER
+                </span>
+                <ul className="space-y-3.5 text-xs sm:text-sm text-[#183e31] font-medium">
+                  {AFTER_ITEMS.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <Check className="w-4 h-4 text-[#175540] shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* Full 8-Feature Suite */}
-        <section id="features" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 space-y-8">
+        {/* Outlet Types */}
+        <section id="outlets" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 space-y-8">
           <div className="text-center max-w-2xl mx-auto space-y-2 gc-reveal">
-            <span className="px-3 py-1 rounded-full bg-[#fff6ec] text-[#a44513] text-xs font-bold">
-              Complete Restaurant Suite
+            <span className="px-3 py-1 rounded-full bg-[#edf4eb] text-[#175540] text-xs font-bold">
+              Industry-Ready Workflows
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold text-[#183e31]">
-              Everything Your Staff Needs to Run Smoothly
+              Built for Every Type of Food &amp; Beverage Outlet
             </h2>
             <p className="text-xs sm:text-sm text-[#66726b]">
-              From fast table-side order punching to GST receipts, inventory tracking, and owner analytics.
+              Flexible workflows tailored for dine-in restaurants, cafes, quick-service counters, and cloud kitchens.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            {CORE_FEATURES.map((f, idx) => {
-              const Icon = f.icon;
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            {OUTLET_TYPES.map((o, idx) => {
+              const Icon = o.icon;
               return (
                 <div
-                  key={f.title}
-                  className={`gc-card gc-card-hover p-5 space-y-2.5 gc-reveal gc-delay-${(idx % 4) + 1}`}
+                  key={o.name}
+                  className={`gc-card gc-card-hover p-5 bg-white flex items-start gap-4 gc-reveal gc-delay-${(idx % 3) + 1}`}
                 >
-                  <div className="w-10 h-10 rounded-xl bg-[#fff6ec] text-[#a44513] grid place-items-center">
+                  <div className="w-11 h-11 rounded-xl bg-[#edf4eb] text-[#175540] grid place-items-center shrink-0">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <h3 className="font-bold text-base text-[#183e31]">{f.title}</h3>
-                  <p className="text-xs text-[#66726b] leading-relaxed">{f.desc}</p>
+                  <div>
+                    <h3 className="font-bold text-base text-[#183e31]">{o.name}</h3>
+                    <p className="text-xs text-[#66726b] mt-1 leading-relaxed">{o.desc}</p>
+                  </div>
                 </div>
               );
             })}
           </div>
         </section>
 
-        {/* Supported Hardware & Devices Strip (RoyalPOS-style) */}
-        <section id="devices" className="bg-white border-y border-[#dce2da] py-12 gc-reveal">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-            <div className="text-center space-y-1.5">
-              <h2 className="text-xl sm:text-2xl font-bold text-[#183e31]">Runs on Your Existing Devices</h2>
+        {/* RoyalPOS-Style Features & Detailed Explanation Grid */}
+        <section id="features" className="bg-white border-y border-[#dce2da] py-12 sm:py-14">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div className="text-center max-w-2xl mx-auto space-y-2 gc-reveal">
+              <span className="px-3 py-1 rounded-full bg-[#fff6ec] text-[#a44513] text-xs font-bold">
+                Complete Restaurant Suite
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#183e31]">
+                Powerful Features Built for Speed &amp; Control
+              </h2>
               <p className="text-xs sm:text-sm text-[#66726b]">
-                No proprietary hardware lock-in. Use any phone, tablet, laptop, or thermal printer.
+                Every tool your counter cashier, captains, kitchen chefs, and owners need—working together seamlessly.
               </p>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
-              {DEVICES.map((d) => {
-                const Icon = d.icon;
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+              {CORE_FEATURES.map((f, idx) => {
+                const Icon = f.icon;
                 return (
-                  <div key={d.name} className="gc-card gc-card-hover p-4 text-center space-y-2 bg-[#f7f8f4]">
-                    <div className="w-10 h-10 mx-auto rounded-xl bg-[#edf4eb] text-[#175540] grid place-items-center">
+                  <div
+                    key={f.title}
+                    className={`gc-card gc-card-hover p-5 bg-[#f7f8f4] space-y-3 gc-reveal gc-delay-${(idx % 4) + 1}`}
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-[#fff6ec] text-[#a44513] grid place-items-center">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <p className="text-xs font-bold text-[#183e31]">{d.name}</p>
-                    <p className="text-[11px] text-[#66726b]">{d.desc}</p>
+                    <h3 className="font-bold text-base text-[#183e31]">{f.title}</h3>
+                    <p className="text-xs text-[#526057] leading-relaxed">{f.desc}</p>
+                    <ul className="space-y-1.5 pt-2 border-t border-[#dce2da] text-[11px] font-semibold text-[#175540]">
+                      {f.points.map((pt) => (
+                        <li key={pt} className="flex items-center gap-1.5">
+                          <Check className="w-3.5 h-3.5 text-[#dd651f] shrink-0" />
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 );
               })}
@@ -494,8 +569,32 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Animated Interactive Workflow Player (RoyalPOS-style) */}
-        <section id="workflow" className="px-4 sm:px-6 py-12 sm:py-14 gc-reveal">
+        {/* Supported Hardware & Devices Strip */}
+        <section id="devices" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6 gc-reveal">
+          <div className="text-center space-y-1.5">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#183e31]">Runs on Your Existing Devices</h2>
+            <p className="text-xs sm:text-sm text-[#66726b]">
+              No proprietary hardware lock-in. Use any phone, tablet, laptop, or thermal printer.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+            {DEVICES.map((d) => {
+              const Icon = d.icon;
+              return (
+                <div key={d.name} className="gc-card gc-card-hover p-4 text-center space-y-2 bg-white">
+                  <div className="w-10 h-10 mx-auto rounded-xl bg-[#edf4eb] text-[#175540] grid place-items-center">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <p className="text-xs font-bold text-[#183e31]">{d.name}</p>
+                  <p className="text-[11px] text-[#66726b]">{d.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Animated Interactive Workflow Player */}
+        <section id="workflow" className="px-4 sm:px-6 pb-14 gc-reveal">
           <div className="max-w-3xl mx-auto space-y-4">
             <div className="text-center space-y-1">
               <h2 className="text-2xl font-bold text-[#183e31]">How DineOne Works Live</h2>
@@ -564,24 +663,68 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* FAQ Accordion */}
-        <section id="faq" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 space-y-6 gc-reveal">
+        {/* About Us Section */}
+        <section id="about" className="bg-white border-y border-[#dce2da] py-14 gc-reveal">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-12 gap-8 items-center">
+            <div className="md:col-span-7 space-y-3">
+              <span className="px-3 py-1 rounded-full bg-[#edf4eb] text-[#175540] text-xs font-bold">
+                About DineOne
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#183e31]">
+                Simple, Accountable Restaurant Software Without Hardware Lock-In
+              </h2>
+              <p className="text-xs sm:text-sm text-[#526057] leading-relaxed">
+                DineOne was created to give independent restaurants, cafes, QSRs, and cloud kitchens the same speed
+                and billing control as large chains—without expensive proprietary POS terminals. From Captain table
+                ordering to Kitchen Display timers and Owner audit logs, every screen is built for real rush-hour
+                hospitality teams.
+              </p>
+            </div>
+            <div className="md:col-span-5 gc-card p-5 bg-[#f7f8f4] space-y-3 text-xs">
+              <p className="font-bold text-sm text-[#183e31]">What You Get With DineOne</p>
+              <ul className="space-y-2 text-[#526057]">
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#175540] shrink-0" /> Guided menu &amp; GSTIN setup
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#175540] shrink-0" /> Hands-on training for counter &amp; kitchen staff
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#175540] shrink-0" /> Works on existing phones, tablets &amp; PCs
+                </li>
+                <li className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-[#175540] shrink-0" /> Direct WhatsApp &amp; phone support (10 AM – 10 PM)
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* RoyalPOS-Style 2-Column FAQ Grid */}
+        <section id="faq" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8 gc-reveal">
           <div className="text-center space-y-2">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#183e31]">Frequently Asked Questions</h2>
-            <p className="text-xs sm:text-sm text-[#66726b]">Everything you need to know before requesting your private trial.</p>
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#183e31]">Frequently Asked Questions</h2>
+            <p className="text-xs sm:text-sm text-[#66726b]">
+              Everything restaurant, cafe, and QSR owners ask before getting started.
+            </p>
           </div>
 
-          <div className="space-y-3">
+          <div className="grid md:grid-cols-2 gap-3.5 items-start">
             {FAQS.map((item, idx) => {
               const isOpen = openFaq === idx;
               return (
                 <div key={item.q} className="gc-card overflow-hidden">
                   <button
                     aria-expanded={isOpen}
-                    onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                    className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-xs sm:text-sm text-[#183e31] cursor-pointer"
+                    onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    className="w-full px-4 sm:px-5 py-4 text-left flex items-center justify-between gap-3 font-bold text-xs sm:text-sm text-[#183e31] cursor-pointer"
                   >
-                    <span>{item.q}</span>
+                    <span className="flex items-center gap-3">
+                      <span className="w-7 h-7 rounded-full bg-[#edf4eb] text-[#175540] grid place-items-center shrink-0">
+                        <HelpCircle className="w-4 h-4" />
+                      </span>
+                      <span>{item.q}</span>
+                    </span>
                     <ChevronDown
                       className={`w-4 h-4 text-[#175540] shrink-0 transition-transform duration-200 ${
                         isOpen ? 'rotate-180' : ''
@@ -599,45 +742,71 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Contact & Book Demo Section */}
-        <section id="contact" className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 gc-reveal">
+        {/* Attractive Contact Us + Book Demo Section */}
+        <section id="contact" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-8 gc-reveal">
+          <div className="text-center space-y-1.5">
+            <p className="text-xs font-extrabold tracking-widest uppercase text-[#175540]">GET IN TOUCH</p>
+            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#183e31]">Contact Us</h2>
+          </div>
+
+          {/* 3 Contact Info Cards (RoyalPOS-inspired, enhanced) */}
+          <div className="grid sm:grid-cols-3 gap-4">
+            <a
+              href={`mailto:${CONTACT_INFO.email}`}
+              className="gc-card gc-card-hover p-5 flex items-center gap-4 bg-white"
+            >
+              <div className="w-11 h-11 rounded-xl bg-[#175540] text-white grid place-items-center shrink-0">
+                <Mail className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs font-bold text-[#183e31]">Email</p>
+                <p className="text-xs text-[#66726b] truncate mt-0.5">{CONTACT_INFO.email}</p>
+              </div>
+            </a>
+
+            <a
+              href={`tel:${CONTACT_INFO.phones[0]}`}
+              className="gc-card gc-card-hover p-5 flex items-center gap-4 bg-white"
+            >
+              <div className="w-11 h-11 rounded-xl bg-[#175540] text-white grid place-items-center shrink-0">
+                <Phone className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-xs font-bold text-[#183e31]">Phone &amp; WhatsApp</p>
+                <p className="text-xs text-[#66726b] mt-0.5">+91 {CONTACT_INFO.phones[0]} / {CONTACT_INFO.phones[1]}</p>
+              </div>
+            </a>
+
+            <div className="gc-card gc-card-hover p-5 flex items-center gap-4 bg-white">
+              <div className="w-11 h-11 rounded-xl bg-[#dd651f] text-white grid place-items-center shrink-0">
+                <MapPin className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-xs font-bold text-[#183e31]">Support Hours</p>
+                <p className="text-xs text-[#66726b] mt-0.5">{CONTACT_INFO.supportHours}</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Book Demo Card */}
           <div className="rounded-2xl border border-[#2c6450] p-5 sm:p-8 bg-[#124b39] text-white shadow-xl grid md:grid-cols-12 gap-8 items-center">
             <div className="md:col-span-6 space-y-3">
               <span className="inline-block px-3 py-1 rounded-full bg-[#32634e] text-[#f1f8db] text-xs font-bold">
                 Book a Live Demo
               </span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white">Book Your Free Restaurant Demo</h2>
+              <h3 className="text-2xl sm:text-3xl font-bold text-white">Ready to Upgrade Your Restaurant Billing?</h3>
               <p className="text-xs sm:text-sm text-[#dce8dd] leading-relaxed">
-                Send your outlet details on WhatsApp and our team will schedule a guided walkthrough and share demo
-                access for your restaurant.
+                Send your outlet details on WhatsApp and our team will schedule a guided walkthrough tailored for your
+                restaurant, cafe, or QSR.
               </p>
-              <div className="space-y-1.5 text-xs text-[#dce8dd] pt-1">
-                <div className="flex flex-wrap gap-3">
-                  {CONTACT_INFO.phones.map((phone) => (
-                    <a
-                      key={phone}
-                      className="underline text-[#ffdfb3] hover:text-white"
-                      href={`https://wa.me/91${phone}`}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      WhatsApp: +91 {phone}
-                    </a>
-                  ))}
-                </div>
-                <a className="block underline text-[#dce8dd] hover:text-[#ffc188]" href={`mailto:${CONTACT_INFO.email}`}>
-                  {CONTACT_INFO.email}
-                </a>
-                <p>
-                  <strong>Support Hours:</strong> {CONTACT_INFO.supportHours}
-                </p>
-              </div>
               <div className="flex flex-wrap gap-3 pt-2">
                 <a
-                  href={`tel:${CONTACT_INFO.phones[0]}`}
-                  className="px-5 py-2.5 rounded-xl gc-btn-orange font-bold text-xs"
+                  href={`https://wa.me/91${CONTACT_INFO.phones[0]}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="px-5 py-2.5 rounded-xl gc-btn-orange font-bold text-xs inline-flex items-center gap-1.5"
                 >
-                  Call {CONTACT_INFO.phones[0]}
+                  <MessageCircle className="w-4 h-4" /> Chat on WhatsApp
                 </a>
                 <button
                   onClick={() => navigate('/pricing')}
@@ -717,6 +886,23 @@ export default function HomePage() {
       </main>
 
       <SiteFooter />
+      <BookDemoModal open={bookDemoOpen} onClose={() => setBookDemoOpen(false)} />
+
+      {/* Floating WhatsApp Helper (RoyalPOS-style) */}
+      <a
+        href={`https://wa.me/91${CONTACT_INFO.phones[0]}`}
+        target="_blank"
+        rel="noreferrer"
+        className="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 group"
+        aria-label="Chat on WhatsApp"
+      >
+        <span className="hidden sm:inline-block px-3 py-1.5 rounded-full bg-white border border-[#dce2da] shadow-md text-xs font-bold text-[#183e31]">
+          May I help you?
+        </span>
+        <span className="w-12 h-12 rounded-full bg-[#25D366] text-white grid place-items-center shadow-lg group-hover:scale-105 transition">
+          <MessageCircle className="w-6 h-6" />
+        </span>
+      </a>
     </div>
   );
 }

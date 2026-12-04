@@ -16,7 +16,7 @@ export default function LegalView({ type }) {
               <UtensilsCrossed className="w-5 h-5" />
             </span>
             <span className="text-xl font-bold tracking-tight">
-              Dine<span className="text-[#ffc188]">Stack</span>
+              Dine<span className="text-[#ffc188]">One</span>
             </span>
           </button>
 

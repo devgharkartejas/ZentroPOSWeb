@@ -1,13 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { CheckCircle2, ArrowLeft, UtensilsCrossed } from 'lucide-react';
 import { navigate } from '../utils/router';
 import SiteFooter from './SiteFooter';
+import BookDemoModal from './BookDemoModal';
 
 export default function PricingPage() {
-  const goToContact = () => {
-    navigate('/');
-    setTimeout(() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }), 120);
-  };
+  const [bookDemoOpen, setBookDemoOpen] = useState(false);
+  const goToContact = () => setBookDemoOpen(true);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#f7f8f4]">
@@ -19,7 +18,7 @@ export default function PricingPage() {
             </span>
             <div>
               <span className="text-xl font-bold tracking-tight block leading-none">
-                Dine<span className="text-[#ffc188]">Stack</span>
+                Dine<span className="text-[#ffc188]">One</span>
               </span>
               <span className="text-[11px] text-[#dce8dd]">Transparent Pricing</span>
             </div>
@@ -159,6 +158,7 @@ export default function PricingPage() {
       </main>
 
       <SiteFooter />
+      <BookDemoModal open={bookDemoOpen} onClose={() => setBookDemoOpen(false)} />
     </div>
   );
 }

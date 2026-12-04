@@ -15,7 +15,7 @@ export default function SiteFooter() {
             </span>
             <div>
               <span className="block leading-none">
-                Dine<span className="text-[#ffc188]">Stack</span>
+                Dine<span className="text-[#ffc188]">One</span>
               </span>
               <span className="text-[10px] text-[#dce8dd]/75 font-medium">Cloud Restaurant POS</span>
             </div>
