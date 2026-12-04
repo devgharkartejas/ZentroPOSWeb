@@ -32,7 +32,6 @@ import {
   HelpCircle,
   Mail,
   Phone,
-  MapPin,
   MessageCircle,
 } from 'lucide-react';
 import { CONTACT_INFO, TRUST_STATS } from '../data/siteData';
@@ -134,9 +133,9 @@ const CORE_FEATURES = [
   },
   {
     icon: ShieldCheck,
-    title: 'Role-Locked Staff PINs',
-    desc: 'Separate PIN-protected screens for Manager, Kitchen, Captain, and Owner so staff only see what they need.',
-    points: ['Separate PIN per Role', 'Mandatory Discount Reasons', 'Full Reopened-Bill Audit Log'],
+    title: 'Role PINs & Fraud Guard',
+    desc: 'Separate PIN-protected screens for Manager, Kitchen, Captain, and Owner with strict anti-fraud controls.',
+    points: ['Discount Capped at ₹50 + Reason', 'No Permanent Bill Deletion', 'Reopened Paid Bills Flagged'],
   },
   {
     icon: Package,
@@ -214,7 +213,7 @@ export default function HomePage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [bookDemoOpen, setBookDemoOpen] = useState(false);
   const [recipient, setRecipient] = useState(CONTACT_INFO.phones[0]);
-  const [demoForm, setDemoForm] = useState({ name: '', outlet: '', phone: '', city: '' });
+  const [demoForm, setDemoForm] = useState({ name: '', outlet: '', phone: '', email: '', city: '' });
 
   useEffect(() => {
     if (!playing) return;
@@ -779,7 +778,7 @@ export default function HomePage() {
 
             <div className="gc-card gc-card-hover p-5 flex items-center gap-4 bg-white">
               <div className="w-11 h-11 rounded-xl bg-[#dd651f] text-white grid place-items-center shrink-0">
-                <MapPin className="w-5 h-5" />
+                <Clock className="w-5 h-5" />
               </div>
               <div>
                 <p className="text-xs font-bold text-[#183e31]">Support Hours</p>
@@ -808,6 +807,12 @@ export default function HomePage() {
                 >
                   <MessageCircle className="w-4 h-4" /> Chat on WhatsApp
                 </a>
+                <a
+                  href={`mailto:${CONTACT_INFO.email}?subject=${encodeURIComponent('DineOne POS Demo Request')}`}
+                  className="px-5 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white font-bold text-xs inline-flex items-center gap-1.5 hover:bg-white/25 transition"
+                >
+                  <Mail className="w-4 h-4" /> Email Us
+                </a>
                 <button
                   onClick={() => navigate('/pricing')}
                   className="px-5 py-2.5 rounded-xl bg-white text-[#124b39] font-bold text-xs cursor-pointer hover:bg-[#edf4eb] transition"
@@ -820,7 +825,7 @@ export default function HomePage() {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                const message = `Hi DineOne, I would like to book a POS demo for "${demoForm.outlet}". Name: ${demoForm.name}. Phone: ${demoForm.phone}. City: ${demoForm.city || 'Not specified'}.`;
+                const message = `Hi DineOne, I would like to book a POS demo for "${demoForm.outlet}". Name: ${demoForm.name}. Phone: ${demoForm.phone}. Email: ${demoForm.email || 'Not specified'}. City: ${demoForm.city || 'Not specified'}.`;
                 window.open(`https://wa.me/91${recipient}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
               }}
               className="md:col-span-6 bg-white text-[#202e26] rounded-2xl p-5 space-y-3 text-xs shadow-lg"
@@ -855,14 +860,22 @@ export default function HomePage() {
                   className="w-full p-2.5 rounded-xl border border-[#dce2da] focus:outline-none focus:border-[#175540]"
                 />
                 <input
-                  type="text"
-                  aria-label="City"
-                  placeholder="City"
-                  value={demoForm.city}
-                  onChange={(e) => setDemoForm({ ...demoForm, city: e.target.value })}
+                  type="email"
+                  aria-label="Email Address"
+                  placeholder="Email Address (Optional)"
+                  value={demoForm.email}
+                  onChange={(e) => setDemoForm({ ...demoForm, email: e.target.value })}
                   className="w-full p-2.5 rounded-xl border border-[#dce2da] focus:outline-none focus:border-[#175540]"
                 />
               </div>
+              <input
+                type="text"
+                aria-label="City"
+                placeholder="City"
+                value={demoForm.city}
+                onChange={(e) => setDemoForm({ ...demoForm, city: e.target.value })}
+                className="w-full p-2.5 rounded-xl border border-[#dce2da] focus:outline-none focus:border-[#175540]"
+              />
               <label className="block font-semibold text-[#526057]">
                 Send request to WhatsApp
                 <select
@@ -877,9 +890,22 @@ export default function HomePage() {
                   ))}
                 </select>
               </label>
-              <button type="submit" className="w-full py-3 rounded-xl gc-btn-green font-bold cursor-pointer">
-                Book Demo on WhatsApp
-              </button>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button type="submit" className="w-full py-3 rounded-xl gc-btn-green font-bold cursor-pointer">
+                  Book on WhatsApp
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const subject = `DineOne POS Demo Request — ${demoForm.outlet || 'Restaurant'}`;
+                    const body = `Hi DineOne,\n\nI would like to book a POS demo.\nName: ${demoForm.name || '-'}\nRestaurant: ${demoForm.outlet || '-'}\nPhone: ${demoForm.phone || '-'}\nEmail: ${demoForm.email || '-'}\nCity: ${demoForm.city || '-'}`;
+                    window.location.href = `mailto:${CONTACT_INFO.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                  }}
+                  className="w-full py-3 rounded-xl border border-[#175540] text-[#175540] font-bold hover:bg-[#edf4eb] transition cursor-pointer inline-flex items-center justify-center gap-1.5"
+                >
+                  <Mail className="w-3.5 h-3.5" /> Send via Email
+                </button>
+              </div>
             </form>
           </div>
         </section>

@@ -50,7 +50,7 @@ export default function BookDemoModal({ open, onClose }) {
             <input
               required
               type="text"
-              placeholder="e.g. Rahul Sharma"
+              placeholder="Enter your full name"
               value={demoForm.name}
               onChange={(e) => setDemoForm({ ...demoForm, name: e.target.value })}
               className="w-full p-2.5 rounded-xl border border-[#dce2da] focus:outline-none focus:border-[#175540]"
