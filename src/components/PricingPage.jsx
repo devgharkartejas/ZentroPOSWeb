@@ -36,7 +36,7 @@ export default function PricingPage() {
               onClick={goToContact}
               className="px-4 py-2 rounded-xl gc-btn-orange text-xs font-bold cursor-pointer"
             >
-              Request Private Demo
+              Book Demo
             </button>
           </div>
         </div>
@@ -144,7 +144,7 @@ export default function PricingPage() {
                   <CheckCircle2 className="w-4 h-4 text-[#175540] shrink-0" /> Save ~₹1,000 compared to monthly billing
                 </li>
                 <li className="flex gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-[#175540] shrink-0" /> All updates, bug fixes &amp; 35+ analytics reports
+                  <CheckCircle2 className="w-4 h-4 text-[#175540] shrink-0" /> All updates, bug fixes &amp; sales analytics reports
                 </li>
                 <li className="flex gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#175540] shrink-0" /> Full sales data export anytime

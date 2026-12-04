@@ -5,8 +5,8 @@ export const CONTACT_INFO = {
 };
 
 export const TRUST_STATS = [
-  { value: '3-Tap', label: 'Fast Counter & Captain Billing' },
-  { value: '35+', label: 'Live Sales, GST & Stock Reports' },
-  { value: '100%', label: 'Role-Locked Staff PIN Security' },
-  { value: '7-Day', label: 'Guided Live Trial & Onboarding' },
+  { value: 'Fast Billing', label: 'Quick Counter & Captain Orders' },
+  { value: 'Live KOT', label: 'Instant Kitchen Display Sync' },
+  { value: 'PIN Locked', label: 'Role-Based Staff Access' },
+  { value: 'GST Ready', label: 'Thermal Receipts & Reports' },
 ];

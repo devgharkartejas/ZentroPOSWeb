@@ -73,7 +73,7 @@ const WORKFLOW_STEPS = [
   {
     step: 5,
     role: 'Owner Cloud Analytics',
-    title: 'Day Closing, Audit Logs & 35+ Reports',
+    title: 'Day Closing, Audit Logs & Reports',
     desc: 'Owners monitor live revenue, GST summaries, top-selling dishes, staff audit logs, and Z-Report day closing from anywhere.',
     badge: 'Paid · Synced to Reports',
     icon: BarChart3,
@@ -118,7 +118,7 @@ const CORE_FEATURES = [
   },
   {
     icon: BarChart3,
-    title: '35+ Reports & Day Closing',
+    title: 'Reports & Day Closing',
     desc: 'Track Cash vs. UPI collections, GST breakdowns, top dishes, cancelled/reopened bills, and full staff audit trails.',
   },
   {
@@ -128,8 +128,8 @@ const CORE_FEATURES = [
   },
   {
     icon: Lock,
-    title: 'Private Controlled Trials',
-    desc: 'Evaluate DineOne in an isolated, password-protected trial environment configured specifically for your restaurant.',
+    title: 'Guided Demo Access',
+    desc: 'Explore DineOne with a guided walkthrough tailored for your restaurant counter, kitchen, and floor staff.',
   },
 ];
 
@@ -231,16 +231,10 @@ export default function HomePage() {
 
           <div className="flex items-center gap-2">
             <a
-              href={`tel:${CONTACT_INFO.phones[0]}`}
-              className="hidden sm:inline-flex px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold transition"
-            >
-              Call: {CONTACT_INFO.phones[0]}
-            </a>
-            <a
               href="#contact"
               className="hidden sm:inline-flex px-4 py-2 rounded-xl gc-btn-orange text-xs sm:text-sm font-bold items-center gap-1.5 gc-pulse-cta"
             >
-              Request Demo <ArrowRight className="w-3.5 h-3.5" />
+              Book Demo <ArrowRight className="w-3.5 h-3.5" />
             </a>
             <button
               onClick={() => setMobileMenuOpen((v) => !v)}
@@ -274,7 +268,7 @@ export default function HomePage() {
               onClick={() => setMobileMenuOpen(false)}
               className="mt-1 py-2.5 px-4 rounded-xl gc-btn-orange text-center text-xs font-bold"
             >
-              Request Private 7-Day Demo
+              Book Demo
             </a>
           </div>
         )}
@@ -297,7 +291,7 @@ export default function HomePage() {
               <p className="text-sm sm:text-base lg:text-lg text-[#526057] leading-relaxed max-w-xl mx-auto lg:mx-0">
                 Unite your <strong>Counter POS</strong>, <strong>Captain Table App</strong>,{' '}
                 <strong>Kitchen Display (KDS)</strong>, and <strong>Owner Analytics</strong> in one fast cloud
-                system. Request a private 7-day trial tailored for your outlet.
+                system. Book a live demo tailored for your outlet.
               </p>
 
               <div className="flex flex-col sm:flex-row justify-center lg:justify-start gap-3">
@@ -305,7 +299,7 @@ export default function HomePage() {
                   href="#contact"
                   className="px-6 py-3.5 rounded-xl gc-btn-orange font-bold text-sm inline-flex items-center justify-center gap-2"
                 >
-                  Book Your Private Demo <ArrowRight className="w-4 h-4" />
+                  Book Demo <ArrowRight className="w-4 h-4" />
                 </a>
                 <button
                   onClick={() => navigate('/pricing')}
@@ -317,7 +311,7 @@ export default function HomePage() {
 
               <div className="grid grid-cols-3 gap-2 sm:gap-3 pt-2 text-[11px] sm:text-xs font-semibold text-[#526057]">
                 <span className="inline-flex items-center justify-center lg:justify-start gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#175540] shrink-0" /> 7-Day Trial
+                  <CheckCircle2 className="w-4 h-4 text-[#175540] shrink-0" /> Guided Setup
                 </span>
                 <span className="inline-flex items-center justify-center lg:justify-start gap-1.5">
                   <Wifi className="w-4 h-4 text-[#dd651f] shrink-0" /> Live KDS Sync
@@ -605,24 +599,24 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Contact & Request Private Demo Section */}
+        {/* Contact & Book Demo Section */}
         <section id="contact" className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 gc-reveal">
-          <div className="gc-card p-5 sm:p-8 bg-[#124b39] text-white grid md:grid-cols-12 gap-8 items-center">
+          <div className="rounded-2xl border border-[#2c6450] p-5 sm:p-8 bg-[#124b39] text-white shadow-xl grid md:grid-cols-12 gap-8 items-center">
             <div className="md:col-span-6 space-y-3">
-              <span className="px-3 py-1 rounded-full bg-[#32634e] text-[#f1f8db] text-xs font-bold">
-                Private Trial Provisioning
+              <span className="inline-block px-3 py-1 rounded-full bg-[#32634e] text-[#f1f8db] text-xs font-bold">
+                Book a Live Demo
               </span>
-              <h2 className="text-2xl sm:text-3xl font-bold">Request Your Private 7-Day Demo</h2>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white">Book Your Free Restaurant Demo</h2>
               <p className="text-xs sm:text-sm text-[#dce8dd] leading-relaxed">
-                Demo access is shared privately by our team. Send your outlet details on WhatsApp and we will
-                activate your dedicated Client ID &amp; Password.
+                Send your outlet details on WhatsApp and our team will schedule a guided walkthrough and share demo
+                access for your restaurant.
               </p>
               <div className="space-y-1.5 text-xs text-[#dce8dd] pt-1">
                 <div className="flex flex-wrap gap-3">
                   {CONTACT_INFO.phones.map((phone) => (
                     <a
                       key={phone}
-                      className="underline hover:text-[#ffc188]"
+                      className="underline text-[#ffdfb3] hover:text-white"
                       href={`https://wa.me/91${phone}`}
                       target="_blank"
                       rel="noreferrer"
@@ -631,7 +625,7 @@ export default function HomePage() {
                     </a>
                   ))}
                 </div>
-                <a className="block underline hover:text-[#ffc188]" href={`mailto:${CONTACT_INFO.email}`}>
+                <a className="block underline text-[#dce8dd] hover:text-[#ffc188]" href={`mailto:${CONTACT_INFO.email}`}>
                   {CONTACT_INFO.email}
                 </a>
                 <p>
@@ -657,12 +651,12 @@ export default function HomePage() {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                const message = `Hi DineOne, I would like to request a private 7-day POS demo for "${demoForm.outlet}". Name: ${demoForm.name}. Phone: ${demoForm.phone}. City: ${demoForm.city || 'Not specified'}.`;
+                const message = `Hi DineOne, I would like to book a POS demo for "${demoForm.outlet}". Name: ${demoForm.name}. Phone: ${demoForm.phone}. City: ${demoForm.city || 'Not specified'}.`;
                 window.open(`https://wa.me/91${recipient}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
               }}
               className="md:col-span-6 bg-white text-[#202e26] rounded-2xl p-5 space-y-3 text-xs shadow-lg"
             >
-              <p className="font-bold text-sm text-[#183e31]">Request Private Demo Access</p>
+              <p className="font-bold text-sm text-[#183e31]">Book Demo</p>
               <input
                 required
                 type="text"
@@ -715,7 +709,7 @@ export default function HomePage() {
                 </select>
               </label>
               <button type="submit" className="w-full py-3 rounded-xl gc-btn-green font-bold cursor-pointer">
-                Request Demo on WhatsApp
+                Book Demo on WhatsApp
               </button>
             </form>
           </div>
