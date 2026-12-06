@@ -72,7 +72,7 @@ const WORKFLOW_STEPS = [
     step: 4,
     role: 'Floor Service & Auto Stock',
     title: 'Waiter Serves & Stock Deducts Automatically',
-    desc: 'Waiters get notified when food is ready, serve the table, and DineOne deducts dish stock—while extra orders from the same phone auto-join the bill.',
+    desc: 'Waiters get notified when food is ready, serve the table, and Zentro POS deducts dish stock—while extra orders from the same phone auto-join the bill.',
     badge: 'Served · Inventory Updated',
     icon: Utensils,
     color: 'bg-[#fff6ec] text-[#a44513]',
@@ -174,19 +174,19 @@ const DEVICES = [
 
 const FAQS = [
   {
-    q: 'What is DineOne POS?',
-    a: 'DineOne is a cloud-based restaurant POS and billing platform that connects your Counter Billing, Captain/Waiter Table App, Kitchen Display (KDS/KOT), Inventory, and Owner Analytics in one unified system.',
+    q: 'What is Zentro POS?',
+    a: 'Zentro POS is a cloud-based restaurant POS and billing platform that connects your Counter Billing, Captain/Waiter Table App, Kitchen Display (KDS/KOT), Inventory, and Owner Analytics in one unified system.',
   },
   {
-    q: 'Will DineOne work for a small restaurant, cafe, or food truck?',
-    a: 'Yes! DineOne works seamlessly for single-counter cafes, food trucks, bakeries, QSRs, and full-service dine-in restaurants. You can start with one billing screen and add Captain or Kitchen screens anytime.',
+    q: 'Will Zentro POS work for a small restaurant, cafe, or food truck?',
+    a: 'Yes! Zentro POS works seamlessly for single-counter cafes, food trucks, bakeries, QSRs, and full-service dine-in restaurants. You can start with one billing screen and add Captain or Kitchen screens anytime.',
   },
   {
-    q: 'Can I use DineOne on Android, iPad, or Windows?',
-    a: 'Yes. DineOne runs in any modern browser across Windows PCs, laptops, Android tablets, iPads, and smartphones—no expensive proprietary hardware lock-in.',
+    q: 'Can I use Zentro POS on Android, iPad, or Windows?',
+    a: 'Yes. Zentro POS runs in any modern browser across Windows PCs, laptops, Android tablets, iPads, and smartphones—no expensive proprietary hardware lock-in.',
   },
   {
-    q: 'What is the price of DineOne?',
+    q: 'What is the price of Zentro POS?',
     a: 'Plans are tailored by restaurant size: Base Plan starts at ₹699/month for Small restaurants (1–10 tables), Standard Section+ at ₹1,299/month (11–25 tables with thermal printing & AC/Family sections), Pro at ₹1,999/month, and Premium QR+ at ₹2,999/month (26+ tables with Table QR self-ordering). Yearly plans include ~2 months free.',
   },
   {
@@ -194,8 +194,8 @@ const FAQS = [
     a: 'Yes. Orders punched by your Captain or Counter Manager appear immediately on the Kitchen Display with audio alerts, prep timers, new add-on batch separation, and one-tap Sold-Out toggles.',
   },
   {
-    q: 'Does DineOne make GST bills and track Cash vs. UPI?',
-    a: 'Yes. DineOne generates GST-ready thermal receipts with your GSTIN, supports split and merged bills, partial Cash + UPI settlements, and full Day Closing Z-Reports.',
+    q: 'Does Zentro POS make GST bills and track Cash vs. UPI?',
+    a: 'Yes. Zentro POS generates GST-ready thermal receipts with your GSTIN, supports split and merged bills, partial Cash + UPI settlements, and full Day Closing Z-Reports.',
   },
   {
     q: 'Can I run multiple terminals like Counter, Captain, and Kitchen together?',
@@ -259,9 +259,9 @@ export default function HomePage() {
             </span>
             <div>
               <span className="text-xl font-bold tracking-tight block leading-none">
-                Dine<span className="text-[#ffc188]">One</span>
+                Zentro<span className="text-[#ffc188]">POS</span>
               </span>
-              <span className="text-[11px] text-[#dce8dd]">Cloud Restaurant POS</span>
+              <span className="text-[11px] text-[#dce8dd]">by Zentro · Cloud Restaurant POS</span>
             </div>
           </button>
 
@@ -377,7 +377,7 @@ export default function HomePage() {
                 <div className="flex items-center justify-between border-b border-[#edf4eb] pb-3">
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-600" />
-                    <span className="text-xs font-bold text-[#183e31]">DineOne Live Sync Architecture</span>
+                    <span className="text-xs font-bold text-[#183e31]">Zentro POS Live Sync Architecture</span>
                   </div>
                   <span className="px-2.5 py-0.5 rounded-full bg-[#edf4eb] text-[#175540] text-[11px] font-bold">
                     Real-Time POS
@@ -452,7 +452,7 @@ export default function HomePage() {
             <div className="text-center max-w-2xl mx-auto space-y-2">
               <p className="text-xs font-extrabold tracking-widest uppercase text-[#175540]">BEFORE &amp; AFTER</p>
               <h2 className="text-2xl sm:text-4xl font-extrabold text-[#183e31] tracking-tight">
-                A Day at the Counter, Before &amp; After DineOne
+                A Day at the Counter, Before &amp; After Zentro POS
               </h2>
               <p className="text-xs sm:text-sm text-[#66726b]">
                 Same kitchen, same staff — a very different day once the billing and KOT flow just works.
@@ -599,7 +599,7 @@ export default function HomePage() {
         <section id="workflow" className="px-4 sm:px-6 pb-14 gc-reveal">
           <div className="max-w-3xl mx-auto space-y-4">
             <div className="text-center space-y-1">
-              <h2 className="text-2xl font-bold text-[#183e31]">How DineOne Works Live</h2>
+              <h2 className="text-2xl font-bold text-[#183e31]">How Zentro POS Works Live</h2>
               <p className="text-xs sm:text-sm text-[#66726b]">
                 Watch how an order flows seamlessly from Captain to Counter, Kitchen, and Owner Reports.
               </p>
@@ -670,20 +670,20 @@ export default function HomePage() {
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-12 gap-8 items-center">
             <div className="md:col-span-7 space-y-3">
               <span className="px-3 py-1 rounded-full bg-[#edf4eb] text-[#175540] text-xs font-bold">
-                About DineOne
+                About Zentro POS
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold text-[#183e31]">
                 Simple, Accountable Restaurant Software Without Hardware Lock-In
               </h2>
               <p className="text-xs sm:text-sm text-[#526057] leading-relaxed">
-                DineOne was created to give independent restaurants, cafes, QSRs, and cloud kitchens the same speed
+                Zentro POS was created to give independent restaurants, cafes, QSRs, and cloud kitchens the same speed
                 and billing control as large chains—without expensive proprietary POS terminals. From Captain table
                 ordering to Kitchen Display timers and Owner audit logs, every screen is built for real rush-hour
                 hospitality teams.
               </p>
             </div>
             <div className="md:col-span-5 gc-card p-5 bg-[#f7f8f4] space-y-3 text-xs">
-              <p className="font-bold text-sm text-[#183e31]">What You Get With DineOne</p>
+              <p className="font-bold text-sm text-[#183e31]">What You Get With Zentro POS</p>
               <ul className="space-y-2 text-[#526057]">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#175540] shrink-0" /> Guided menu &amp; GSTIN setup
@@ -812,7 +812,7 @@ export default function HomePage() {
                   <MessageCircle className="w-4 h-4" /> Chat on WhatsApp
                 </a>
                 <a
-                  href={`mailto:${CONTACT_INFO.email}?subject=${encodeURIComponent('DineOne POS Demo Request')}`}
+                  href={`mailto:${CONTACT_INFO.email}?subject=${encodeURIComponent('Zentro POS Demo Request')}`}
                   className="px-5 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white font-bold text-xs inline-flex items-center gap-1.5 hover:bg-white/25 transition"
                 >
                   <Mail className="w-4 h-4" /> Email Us
@@ -829,7 +829,7 @@ export default function HomePage() {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                const message = `Hi DineOne, I would like to book a POS demo for "${demoForm.outlet}". Name: ${demoForm.name}. Phone: ${demoForm.phone}. Email: ${demoForm.email || 'Not specified'}. City: ${demoForm.city || 'Not specified'}.`;
+                const message = `Hi Zentro POS, I would like to book a POS demo for "${demoForm.outlet}". Name: ${demoForm.name}. Phone: ${demoForm.phone}. Email: ${demoForm.email || 'Not specified'}. City: ${demoForm.city || 'Not specified'}.`;
                 window.open(`https://wa.me/91${recipient}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
               }}
               className="md:col-span-6 bg-white text-[#202e26] rounded-2xl p-5 space-y-3 text-xs shadow-lg"
@@ -901,8 +901,8 @@ export default function HomePage() {
                 <button
                   type="button"
                   onClick={() => {
-                    const subject = `DineOne POS Demo Request — ${demoForm.outlet || 'Restaurant'}`;
-                    const body = `Hi DineOne,\n\nI would like to book a POS demo.\nName: ${demoForm.name || '-'}\nRestaurant: ${demoForm.outlet || '-'}\nPhone: ${demoForm.phone || '-'}\nEmail: ${demoForm.email || '-'}\nCity: ${demoForm.city || '-'}`;
+                    const subject = `Zentro POS Demo Request — ${demoForm.outlet || 'Restaurant'}`;
+                    const body = `Hi Zentro POS,\n\nI would like to book a POS demo.\nName: ${demoForm.name || '-'}\nRestaurant: ${demoForm.outlet || '-'}\nPhone: ${demoForm.phone || '-'}\nEmail: ${demoForm.email || '-'}\nCity: ${demoForm.city || '-'}`;
                     window.location.href = `mailto:${CONTACT_INFO.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
                   }}
                   className="w-full py-3 rounded-xl border border-[#175540] text-[#175540] font-bold hover:bg-[#edf4eb] transition cursor-pointer inline-flex items-center justify-center gap-1.5"

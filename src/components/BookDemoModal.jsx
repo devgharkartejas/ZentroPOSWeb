@@ -39,7 +39,7 @@ export default function BookDemoModal({ open, onClose }) {
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            const message = `Hi DineOne, I would like to book a POS demo for "${demoForm.outlet}". Name: ${demoForm.name}. Phone: ${demoForm.phone}. City: ${demoForm.city || 'Not specified'}.`;
+            const message = `Hi Zentro POS, I would like to book a POS demo for "${demoForm.outlet}". Name: ${demoForm.name}. Phone: ${demoForm.phone}. City: ${demoForm.city || 'Not specified'}.`;
             window.open(`https://wa.me/91${recipient}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
             onClose();
           }}

@@ -47,9 +47,9 @@ export default function PricingPage() {
             </span>
             <div>
               <span className="text-xl font-bold tracking-tight block leading-none">
-                Dine<span className="text-[#ffc188]">One</span>
+                Zentro<span className="text-[#ffc188]">POS</span>
               </span>
-              <span className="text-[11px] text-[#dce8dd]">Transparent Pricing</span>
+              <span className="text-[11px] text-[#dce8dd]">by Zentro · Transparent Pricing</span>
             </div>
           </button>
 

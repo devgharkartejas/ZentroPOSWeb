@@ -39,14 +39,14 @@ export default function LegalView({ type }) {
               <h1 className="text-2xl font-bold text-[#183e31]">
                 {isPrivacy ? 'Privacy Policy' : 'Terms & Conditions'}
               </h1>
-              <p className="text-xs text-[#66726b]">Last updated: December 2026 · DineOne POS</p>
+              <p className="text-xs text-[#66726b]">Last updated: December 2026 · Zentro POS</p>
             </div>
           </div>
 
           {isPrivacy ? (
             <div className="space-y-4">
               <p>
-                <strong>DineOne</strong> respects the privacy of restaurant owners and staff. Demo request details
+                <strong>Zentro POS</strong> respects the privacy of restaurant owners and staff. Demo request details
                 submitted on this website are sent directly to our WhatsApp desk only when you choose to submit them.
               </p>
               <h2 className="font-bold text-base text-[#183e31]">1. Role &amp; Staff Security</h2>
@@ -68,13 +68,13 @@ export default function LegalView({ type }) {
           ) : (
             <div className="space-y-4">
               <p>
-                By requesting a trial or subscribing to <strong>DineOne POS</strong>, you agree to the following
+                By requesting a trial or subscribing to <strong>Zentro POS</strong>, you agree to the following
                 service terms:
               </p>
               <h2 className="font-bold text-base text-[#183e31]">1. Private Demo &amp; Trial Access</h2>
               <p>
                 Trial demos are provided for a limited evaluation period (typically 7 days) using private credentials
-                issued by our onboarding team. Access may be paused or extended at DineOne&apos;s discretion.
+                issued by our onboarding team. Access may be paused or extended at Zentro POS&apos;s discretion.
               </p>
               <h2 className="font-bold text-base text-[#183e31]">2. Subscription &amp; Setup</h2>
               <p>

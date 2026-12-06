@@ -30,7 +30,7 @@ export default function App() {
           </div>
           <h1 className="text-xl font-bold text-[#183e31]">Private Demo Access Required</h1>
           <p className="text-xs sm:text-sm text-[#526057] leading-relaxed">
-            The live DineOne POS demo is hosted on a separate private environment. Request a 7-day trial on our
+            The live Zentro POS demo is hosted on a separate private environment. Request a 7-day trial on our
             home page to receive your private URL and credentials.
           </p>
           <div className="flex flex-wrap gap-2 justify-center pt-1">

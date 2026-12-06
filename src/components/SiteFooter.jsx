@@ -24,9 +24,9 @@ export default function SiteFooter() {
             </span>
             <div>
               <span className="block leading-none tracking-tight">
-                Dine<span className="text-[#ffc188]">One</span>
+                Zentro<span className="text-[#ffc188]">POS</span>
               </span>
-              <span className="text-[11px] text-[#dce8dd]/80 font-medium">Cloud Restaurant POS</span>
+              <span className="text-[11px] text-[#dce8dd]/80 font-medium">A Zentro Product · Cloud Restaurant POS</span>
             </div>
           </div>
           <p className="text-[#dce8dd]/85 leading-relaxed max-w-sm">
@@ -132,7 +132,7 @@ export default function SiteFooter() {
       {/* Bottom Copyright Bar */}
       <div className="bg-[#0e3c2d] px-4 sm:px-6 lg:px-8 py-4 text-[11px] text-[#dce8dd]/80 border-t border-white/10">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-          <span>© {new Date().getFullYear()} DineOne POS. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} Zentro POS · A Zentro Product. All rights reserved.</span>
           <div className="flex flex-wrap items-center gap-4">
             <button onClick={() => navigate('/pricing')} className="hover:text-white cursor-pointer">
               Pricing
