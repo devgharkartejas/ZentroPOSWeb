@@ -38,50 +38,51 @@ import { CONTACT_INFO, TRUST_STATS } from '../data/siteData';
 import { navigate } from '../utils/router';
 import SiteFooter from './SiteFooter';
 import BookDemoModal from './BookDemoModal';
+import { FloralCreeperDivider, CornerFloralAccent } from './TraditionalMotif';
 
 const WORKFLOW_STEPS = [
   {
     step: 1,
-    role: 'Captain / Waiter Floor App',
-    title: 'Tableside Order Punching in 3 Taps',
-    desc: 'Captains select an occupied or vacant table, choose Half/Full portions, add cooking notes, and fire orders straight to the counter & kitchen.',
-    badge: 'Table 4 · KOT #104 Fired',
+    role: 'Captain App or Table QR (Premium)',
+    title: 'Tableside Order or QR Scan + Nickname',
+    desc: 'Captains punch orders in 3 taps across AC, Non-AC & Family sections—or on Premium, guests scan the table QR, enter a nickname (e.g. "Rahul"), and order with no app download.',
+    badge: 'Table 4 – Rahul #12 · Placed',
     icon: Smartphone,
     color: 'bg-[#edf4eb] text-[#175540]',
   },
   {
     step: 2,
     role: 'Manager Counter POS',
-    title: 'Instant Billing, Split/Merge & Verification',
-    desc: 'Cashier receives instant audio alerts, manages dine-in & quick takeaway tokens, splits or merges friend bills, and settles Cash/UPI/Card.',
-    badge: 'Counter Verified · Sent to KDS',
+    title: 'Accept First Order, Split/Merge & Thermal Print',
+    desc: 'Manager verifies the first order (blocking fake outside orders), prints 58/80mm KOTs, splits or merges friend bills, and settles Cash or UPI.',
+    badge: 'Accepted · Sent to Kitchen',
     icon: Store,
     color: 'bg-[#fff6ec] text-[#a44513]',
   },
   {
     step: 3,
     role: 'Kitchen Display System (KDS / KOT)',
-    title: 'Smart Batch Timers & Sold-Out Control',
-    desc: 'Kitchen staff clearly see new add-on items separate from running batches, assign prep timers (10m/15m/25m), and mark out-of-stock dishes.',
-    badge: 'Preparing (12m) → Ready',
+    title: 'Loud Alerts, Batch Timers & Sold-Out Control',
+    desc: 'Kitchen gets an audio alert, clearly sees new add-on items separate from running batches, sets prep timers (10m/15m/25m), and marks Sold-Out dishes.',
+    badge: 'Preparing (15m) → Ready',
     icon: ChefHat,
     color: 'bg-[#edf4eb] text-[#175540]',
   },
   {
     step: 4,
-    role: 'Floor Service & Stock Sync',
-    title: 'Ready-to-Serve Alerts & Auto Inventory',
-    desc: 'Waiters get notified the moment dishes are ready, serve guests promptly, and DineOne automatically deducts dish inventory.',
+    role: 'Floor Service & Auto Stock',
+    title: 'Waiter Serves & Stock Deducts Automatically',
+    desc: 'Waiters get notified when food is ready, serve the table, and DineOne deducts dish stock—while extra orders from the same phone auto-join the bill.',
     badge: 'Served · Inventory Updated',
     icon: Utensils,
     color: 'bg-[#fff6ec] text-[#a44513]',
   },
   {
     step: 5,
-    role: 'Owner Cloud Analytics',
-    title: 'Day Closing, Audit Logs & Reports',
-    desc: 'Owners monitor live revenue, GST summaries, top-selling dishes, staff audit logs, and Z-Report day closing from anywhere.',
-    badge: 'Paid · Synced to Reports',
+    role: 'Session Closing & Owner Reports',
+    title: 'Paid Settlement, Table Free & Audit Logs',
+    desc: 'Once full Cash/UPI payment is confirmed, the bill closes, the table becomes Free, and sales + staff logs sync to Owner reports.',
+    badge: 'Paid · Table Free',
     icon: BarChart3,
     color: 'bg-[#edf4eb] text-[#175540]',
   },
@@ -115,51 +116,51 @@ const OUTLET_TYPES = [
 const CORE_FEATURES = [
   {
     icon: Receipt,
-    title: 'Fast GST-Ready Billing',
-    desc: 'Create dine-in or takeaway bills in seconds. Supports Cash, UPI, partial split payments, and configurable 5% GST.',
-    points: ['Quick Takeaway & Dine-In', 'Split by Item or Equal Share', 'Merge Friend / Group Tables'],
+    title: 'Fast Billing, Split & Merge',
+    desc: 'Create dine-in, takeaway, or section bills in seconds. Split equally, by item, shared dish, or merge friend bills cleanly.',
+    points: ['Split by Item / Equal / Shared', 'Merge Separate Phone Bills', 'Separate Bills on Shared Tables'],
   },
   {
     icon: Smartphone,
-    title: 'Captain / Waiter Table App',
-    desc: 'Waiters take table-wise orders on any phone or tablet, view live kitchen readiness, and serve faster.',
-    points: ['Half / Full Portion Support', 'Cooking Notes per Dish', 'Instant Ready-to-Serve Alerts'],
+    title: 'AC, Non-AC & Family Sections',
+    desc: 'Organize tables into AC Hall, Non-AC Hall, Family Section, and Regular tables with Captain tableside ordering.',
+    points: ['AC / Non-AC & Family Maps', 'Half / Full Portion Support', 'Cooking Notes & Ready Alerts'],
   },
   {
     icon: ChefHat,
     title: 'Smart Kitchen Display (KDS)',
-    desc: 'Separates new add-on items from existing cooking batches with independent prep timers and Sold-Out toggles.',
+    desc: 'Separates new add-on items from running batches with loud audio alerts, prep timers (10m/15m/25m), and Sold-Out toggles.',
     points: ['Audio Chime on New KOT', '10m / 15m / 25m Prep Timers', 'One-Tap Sold Out Control'],
   },
   {
     icon: ShieldCheck,
-    title: 'Role PINs & Fraud Guard',
-    desc: 'Separate PIN-protected screens for Manager, Kitchen, Captain, and Owner with strict anti-fraud controls.',
-    points: ['Discount Capped at ₹50 + Reason', 'No Permanent Bill Deletion', 'Reopened Paid Bills Flagged'],
+    title: 'Username + Password & Fraud Guard',
+    desc: 'Every Manager, Captain, Kitchen, and Owner logs in with their own Username & Password with strict anti-fraud controls.',
+    points: ['Individual Staff Logins', 'No Permanent Bill Deletion', 'Cancel & Reopen Reasons Logged'],
   },
   {
     icon: Package,
     title: 'Inventory & Low-Stock Alerts',
     desc: 'Auto-deducts plate stock on serve, alerts when items run low, and blocks zero-stock dishes across all terminals.',
-    points: ['Auto Stock Deduction', 'Low-Stock Warning Badges', 'Instant Owner Restock'],
+    points: ['Auto Stock Deduction', 'Low-Stock Warning Badges', 'Restores Stock on Cancel'],
   },
   {
     icon: BarChart3,
     title: 'Reports & Day Closing',
-    desc: 'Track Cash vs. UPI collections, GST breakdowns, top-selling dishes, and Z-Report day closing in real time.',
-    points: ['Cash vs. UPI Breakdown', 'Top Dishes & Categories', 'CSV / Printable Day Summary'],
+    desc: 'Track Cash vs. UPI collections, unpaid/cancelled bills, top-selling dishes, and midnight-safe Day Closing summaries.',
+    points: ['Cash vs. UPI Breakdown', 'Pending & Unpaid Review', 'CSV / Printable Day Summary'],
   },
   {
     icon: Printer,
-    title: 'Custom Branded Receipts',
-    desc: 'Configure restaurant name, tagline, GSTIN, address, and footer message on thermal receipts with live preview.',
-    points: ['58mm & 80mm Print Ready', 'Editable GSTIN & Header', 'Live Receipt Preview'],
+    title: '58mm & 80mm Thermal Printing',
+    desc: 'Print crisp KOTs and GST-ready thermal receipts with your restaurant name, GSTIN, section, and custom footer.',
+    points: ['58mm & 80mm Thermal Ready', 'Editable GSTIN & Header', 'Live Receipt Preview'],
   },
   {
     icon: Lock,
-    title: 'Guided Demo & Onboarding',
-    desc: 'Book a personalized walkthrough tailored to your menu, tables, and staff workflow before going live.',
-    points: ['Menu & Price Setup Help', 'Staff PIN Training', 'Direct WhatsApp Support'],
+    title: 'Table QR Orders (Premium)',
+    desc: 'Guests scan the table QR, enter a nickname, and order without any app download or phone number—Manager approves first order.',
+    points: ['No App or Phone Needed', 'Fake Outside Order Guard', 'Call Waiter & Live ETA'],
   },
 ];
 
@@ -186,7 +187,7 @@ const FAQS = [
   },
   {
     q: 'What is the price of DineOne?',
-    a: 'Subscriptions start at ₹499/month or ₹4,999/year (2 months free) with a one-time onboarding & menu setup fee of ₹1,500–₹2,000.',
+    a: 'Plans are tailored by restaurant size: Base Plan starts at ₹699/month for Small restaurants (1–10 tables), Standard Section+ at ₹1,299/month (11–25 tables with thermal printing & AC/Family sections), Pro at ₹1,999/month, and Premium QR+ at ₹2,999/month (26+ tables with Table QR self-ordering). Yearly plans include ~2 months free.',
   },
   {
     q: 'Is KOT (Kitchen Order Ticket) & Kitchen Display supported?',
@@ -249,8 +250,8 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#f7f8f4]">
-      {/* Sticky Responsive SaaS Navbar */}
-      <header className="sticky top-0 z-40 bg-[#124b39]/95 backdrop-blur-md text-white px-4 sm:px-6 lg:px-8 py-3 border-b border-[#2c6450]">
+      {/* Sticky Responsive SaaS Navbar (Slightly Transparent for Scroll Visibility) */}
+      <header className="sticky top-0 z-40 bg-[#124b39]/78 backdrop-blur-md text-white px-4 sm:px-6 lg:px-8 py-3 border-b border-white/15 shadow-sm">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
           <button onClick={() => navigate('/')} className="flex items-center gap-2.5 text-left cursor-pointer">
             <span className="w-10 h-10 rounded-xl bg-[#ffdfb3] text-[#184f38] grid place-items-center shadow-sm shrink-0">
@@ -371,7 +372,8 @@ export default function HomePage() {
 
             {/* Animated RoyalPOS-Style Live POS Ecosystem Card */}
             <div className="lg:col-span-6 relative">
-              <div className="gc-card p-4 sm:p-6 bg-white shadow-xl border-2 border-[#d9e3d7] space-y-4 sm:space-y-5 gc-float">
+              <div className="gc-card p-4 sm:p-6 bg-white shadow-xl border-2 border-[#d9e3d7] space-y-4 sm:space-y-5 gc-float relative overflow-hidden">
+                <CornerFloralAccent position="top-right" />
                 <div className="flex items-center justify-between border-b border-[#edf4eb] pb-3">
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-600" />
@@ -444,6 +446,7 @@ export default function HomePage() {
         </section>
 
         {/* RoyalPOS-Style BEFORE & AFTER Comparison Section */}
+        <FloralCreeperDivider className="pb-2" />
         <section className="bg-white border-y border-[#dce2da] py-14 sm:py-16 gc-reveal">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
             <div className="text-center max-w-2xl mx-auto space-y-2">
@@ -491,7 +494,7 @@ export default function HomePage() {
         </section>
 
         {/* Outlet Types */}
-        <section id="outlets" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 space-y-8">
+        <section id="outlets" className="scroll-mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 space-y-8">
           <div className="text-center max-w-2xl mx-auto space-y-2 gc-reveal">
             <span className="px-3 py-1 rounded-full bg-[#edf4eb] text-[#175540] text-xs font-bold">
               Industry-Ready Workflows
@@ -526,7 +529,7 @@ export default function HomePage() {
         </section>
 
         {/* RoyalPOS-Style Features & Detailed Explanation Grid */}
-        <section id="features" className="bg-white border-y border-[#dce2da] py-12 sm:py-14">
+        <section id="features" className="scroll-mt-20 bg-white border-y border-[#dce2da] py-12 sm:py-14">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
             <div className="text-center max-w-2xl mx-auto space-y-2 gc-reveal">
               <span className="px-3 py-1 rounded-full bg-[#fff6ec] text-[#a44513] text-xs font-bold">
@@ -663,7 +666,7 @@ export default function HomePage() {
         </section>
 
         {/* About Us Section */}
-        <section id="about" className="bg-white border-y border-[#dce2da] py-14 gc-reveal">
+        <section id="about" className="scroll-mt-20 bg-white border-y border-[#dce2da] py-14 gc-reveal">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-12 gap-8 items-center">
             <div className="md:col-span-7 space-y-3">
               <span className="px-3 py-1 rounded-full bg-[#edf4eb] text-[#175540] text-xs font-bold">
@@ -700,7 +703,8 @@ export default function HomePage() {
         </section>
 
         {/* RoyalPOS-Style 2-Column FAQ Grid */}
-        <section id="faq" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8 gc-reveal">
+        <FloralCreeperDivider className="pt-6" />
+        <section id="faq" className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-8 gc-reveal">
           <div className="text-center space-y-2">
             <h2 className="text-2xl sm:text-4xl font-extrabold text-[#183e31]">Frequently Asked Questions</h2>
             <p className="text-xs sm:text-sm text-[#66726b]">
@@ -742,7 +746,7 @@ export default function HomePage() {
         </section>
 
         {/* Attractive Contact Us + Book Demo Section */}
-        <section id="contact" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-8 gc-reveal">
+        <section id="contact" className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-8 gc-reveal">
           <div className="text-center space-y-1.5">
             <p className="text-xs font-extrabold tracking-widest uppercase text-[#175540]">GET IN TOUCH</p>
             <h2 className="text-2xl sm:text-4xl font-extrabold text-[#183e31]">Contact Us</h2>
