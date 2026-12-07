@@ -4,6 +4,18 @@ export const CONTACT_INFO = {
   supportHours: '10:00 AM – 10:00 PM (Daily)',
 };
 
+// Optional: Paste a free Google Apps Script Web App URL here to silently append every
+// Book Demo submission into a Google Sheet (exportable as CSV) without any UI change.
+export const LEADS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbwRxqTzmH3ICOzFWz0Ax6LcvimeQK5H-qc9H8RBtPCcTWAA7vkbucMnGTyeE8nlBzLI/exec';
+
+export const PLAN_CHOICES = [
+  'Not Sure Yet (Help Me Choose)',
+  'Base Plan — Small (₹699/mo)',
+  'Standard Section+ — Medium (₹1,299/mo)',
+  'Pro Operations+ — Multi-Section (₹1,999/mo)',
+  'Premium QR+ — Big & Chains (₹2,999/mo)',
+];
+
 export const TRUST_STATS = [
   { value: 'Fast Billing', label: 'Counter, Captain & QR Orders' },
   { value: 'AC & Family', label: 'Section-Wise Table Control' },
@@ -46,6 +58,8 @@ export const PRICING_PLANS = [
     badge: 'Starting Plan',
     highlight: false,
     ctaText: 'Start Base Plan',
+    summary: 'Everything a small cafe, dhaba, or single-hall eatery needs to replace paper KOTs and manual billing.',
+    terminals: 'Manager Counter + Kitchen KDS + Owner Reports (3 Logins)',
     features: [
       'Username & Password login for every staff user',
       'Fast Counter Billing & Takeaway token orders',
@@ -66,6 +80,8 @@ export const PRICING_PLANS = [
     badge: 'Most Popular',
     highlight: true,
     ctaText: 'Choose Standard',
+    summary: 'Built for family & AC/Non-AC restaurants with waiters on the floor and thermal bill printers at the counter.',
+    terminals: 'Counter + Kitchen + Captain/Waiter App + Owner (up to 8 Logins)',
     features: [
       'Everything in Base Plan',
       '58mm & 80mm Thermal Printing (Auto KOT & GST Bill)',
@@ -86,6 +102,8 @@ export const PRICING_PLANS = [
     badge: 'Multi-Section Pro',
     highlight: false,
     ctaText: 'Choose Pro',
+    summary: 'Ideal for high-turnover multi-floor restaurants needing separate kitchen/tandoor printers and section analytics.',
+    terminals: 'Unlimited Staff Logins + Multi-Printer KOT Routing',
     features: [
       'Everything in Standard Section+ Plan',
       'Multi-printer KOT routing (Kitchen, Tandoor, Beverages)',
@@ -106,6 +124,8 @@ export const PRICING_PLANS = [
     badge: 'QR Self-Ordering',
     highlight: false,
     ctaText: 'Go Premium QR+',
+    summary: 'Complete automation for large restaurants & food courts where guests scan table QR codes to order directly.',
+    terminals: 'Unlimited Staff + Unlimited Customer Table QR Menus',
     features: [
       'Everything in Pro Operations+ Plan',
       'Table QR Self-Ordering (no app download or phone number needed)',

@@ -2,6 +2,7 @@ import React from 'react';
 import { Phone, Mail, UtensilsCrossed, ShieldCheck, Clock, ArrowRight, MessageCircle } from 'lucide-react';
 import { CONTACT_INFO } from '../data/siteData';
 import { navigate } from '../utils/router';
+import { trackLeadSilently } from '../utils/leadTracker';
 
 export default function SiteFooter() {
   const scrollToSection = (id) => {
@@ -101,6 +102,7 @@ export default function SiteFooter() {
                 href={`https://wa.me/91${phone}`}
                 target="_blank"
                 rel="noreferrer"
+                onClick={() => trackLeadSilently({ source: 'Footer Link', channel: 'WhatsApp' })}
                 className="flex items-center gap-2 text-[#dce8dd]/90 hover:text-[#ffc188] transition"
               >
                 <MessageCircle className="w-3.5 h-3.5 text-[#25D366] shrink-0" />
@@ -109,6 +111,7 @@ export default function SiteFooter() {
             ))}
             <a
               href={`tel:${CONTACT_INFO.phones[0]}`}
+              onClick={() => trackLeadSilently({ source: 'Footer Link', channel: 'Phone' })}
               className="flex items-center gap-2 text-[#dce8dd]/90 hover:text-[#ffc188] transition"
             >
               <Phone className="w-3.5 h-3.5 text-[#ffc188] shrink-0" />
@@ -116,6 +119,7 @@ export default function SiteFooter() {
             </a>
             <a
               href={`mailto:${CONTACT_INFO.email}`}
+              onClick={() => trackLeadSilently({ source: 'Footer Link', channel: 'Email' })}
               className="flex items-center gap-2 text-[#dce8dd]/90 hover:text-[#ffc188] transition break-all"
             >
               <Mail className="w-3.5 h-3.5 text-[#ffc188] shrink-0" />

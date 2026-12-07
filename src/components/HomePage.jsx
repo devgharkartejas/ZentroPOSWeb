@@ -34,8 +34,9 @@ import {
   Phone,
   MessageCircle,
 } from 'lucide-react';
-import { CONTACT_INFO, TRUST_STATS } from '../data/siteData';
+import { CONTACT_INFO, PLAN_CHOICES, TRUST_STATS } from '../data/siteData';
 import { navigate } from '../utils/router';
+import { trackLeadSilently } from '../utils/leadTracker';
 import SiteFooter from './SiteFooter';
 import BookDemoModal from './BookDemoModal';
 import { FloralCreeperDivider, CornerFloralAccent } from './TraditionalMotif';
@@ -214,7 +215,14 @@ export default function HomePage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [bookDemoOpen, setBookDemoOpen] = useState(false);
   const [recipient, setRecipient] = useState(CONTACT_INFO.phones[0]);
-  const [demoForm, setDemoForm] = useState({ name: '', outlet: '', phone: '', email: '', city: '' });
+  const [demoForm, setDemoForm] = useState({
+    name: '',
+    outlet: '',
+    phone: '',
+    email: '',
+    city: '',
+    plan: PLAN_CHOICES[0],
+  });
 
   useEffect(() => {
     if (!playing) return;
@@ -756,6 +764,7 @@ export default function HomePage() {
           <div className="grid sm:grid-cols-3 gap-4">
             <a
               href={`mailto:${CONTACT_INFO.email}`}
+              onClick={() => trackLeadSilently({ source: 'Contact Info Card', channel: 'Email' })}
               className="gc-card gc-card-hover p-5 flex items-center gap-4 bg-white"
             >
               <div className="w-11 h-11 rounded-xl bg-[#175540] text-white grid place-items-center shrink-0">
@@ -769,6 +778,7 @@ export default function HomePage() {
 
             <a
               href={`tel:${CONTACT_INFO.phones[0]}`}
+              onClick={() => trackLeadSilently({ source: 'Contact Info Card', channel: 'Phone' })}
               className="gc-card gc-card-hover p-5 flex items-center gap-4 bg-white"
             >
               <div className="w-11 h-11 rounded-xl bg-[#175540] text-white grid place-items-center shrink-0">
@@ -807,12 +817,14 @@ export default function HomePage() {
                   href={`https://wa.me/91${CONTACT_INFO.phones[0]}`}
                   target="_blank"
                   rel="noreferrer"
+                  onClick={() => trackLeadSilently({ ...demoForm, source: 'Book Demo Card Button', channel: 'WhatsApp' })}
                   className="px-5 py-2.5 rounded-xl gc-btn-orange font-bold text-xs inline-flex items-center gap-1.5"
                 >
                   <MessageCircle className="w-4 h-4" /> Chat on WhatsApp
                 </a>
                 <a
                   href={`mailto:${CONTACT_INFO.email}?subject=${encodeURIComponent('Zentro POS Demo Request')}`}
+                  onClick={() => trackLeadSilently({ ...demoForm, source: 'Book Demo Card Button', channel: 'Email' })}
                   className="px-5 py-2.5 rounded-xl bg-white/15 border border-white/25 text-white font-bold text-xs inline-flex items-center gap-1.5 hover:bg-white/25 transition"
                 >
                   <Mail className="w-4 h-4" /> Email Us
@@ -829,7 +841,8 @@ export default function HomePage() {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                const message = `Hi Zentro POS, I would like to book a POS demo for "${demoForm.outlet}". Name: ${demoForm.name}. Phone: ${demoForm.phone}. Email: ${demoForm.email || 'Not specified'}. City: ${demoForm.city || 'Not specified'}.`;
+                trackLeadSilently({ ...demoForm, source: 'Home Contact Form', channel: 'WhatsApp' });
+                const message = `Hi Zentro POS, I would like to book a POS demo for "${demoForm.outlet}".\nPlan Interest: ${demoForm.plan}\nName: ${demoForm.name}\nPhone: ${demoForm.phone}\nEmail: ${demoForm.email || 'Not specified'}\nCity: ${demoForm.city || 'Not specified'}\n[Source: Home Contact Form]`;
                 window.open(`https://wa.me/91${recipient}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
               }}
               className="md:col-span-6 bg-white text-[#202e26] rounded-2xl p-5 space-y-3 text-xs shadow-lg"
@@ -881,6 +894,21 @@ export default function HomePage() {
                 className="w-full p-2.5 rounded-xl border border-[#dce2da] focus:outline-none focus:border-[#175540]"
               />
               <label className="block font-semibold text-[#526057]">
+                Which plan are you looking for?
+                <select
+                  aria-label="Select Plan"
+                  className="mt-1 block w-full p-2.5 border border-[#dce2da] rounded-xl bg-white font-semibold text-[#183e31]"
+                  value={demoForm.plan}
+                  onChange={(e) => setDemoForm({ ...demoForm, plan: e.target.value })}
+                >
+                  {PLAN_CHOICES.map((plan) => (
+                    <option key={plan} value={plan}>
+                      {plan}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="block font-semibold text-[#526057]">
                 Send request to WhatsApp
                 <select
                   className="mt-1 block w-full p-2.5 border border-[#dce2da] rounded-xl bg-white"
@@ -901,8 +929,9 @@ export default function HomePage() {
                 <button
                   type="button"
                   onClick={() => {
-                    const subject = `Zentro POS Demo Request — ${demoForm.outlet || 'Restaurant'}`;
-                    const body = `Hi Zentro POS,\n\nI would like to book a POS demo.\nName: ${demoForm.name || '-'}\nRestaurant: ${demoForm.outlet || '-'}\nPhone: ${demoForm.phone || '-'}\nEmail: ${demoForm.email || '-'}\nCity: ${demoForm.city || '-'}`;
+                    trackLeadSilently({ ...demoForm, source: 'Home Contact Form', channel: 'Email' });
+                    const subject = `Zentro POS Demo Request — ${demoForm.outlet || 'Restaurant'} (${demoForm.plan})`;
+                    const body = `Hi Zentro POS,\n\nI would like to book a POS demo.\nPlan Interest: ${demoForm.plan}\nName: ${demoForm.name || '-'}\nRestaurant: ${demoForm.outlet || '-'}\nPhone: ${demoForm.phone || '-'}\nEmail: ${demoForm.email || '-'}\nCity: ${demoForm.city || '-'}\nSource: Home Contact Form`;
                     window.location.href = `mailto:${CONTACT_INFO.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
                   }}
                   className="w-full py-3 rounded-xl border border-[#175540] text-[#175540] font-bold hover:bg-[#edf4eb] transition cursor-pointer inline-flex items-center justify-center gap-1.5"
@@ -923,6 +952,7 @@ export default function HomePage() {
         href={`https://wa.me/91${CONTACT_INFO.phones[0]}`}
         target="_blank"
         rel="noreferrer"
+        onClick={() => trackLeadSilently({ source: 'Floating WhatsApp Helper', channel: 'WhatsApp' })}
         className="fixed bottom-4 right-4 z-40 inline-flex items-center gap-2 group"
         aria-label="Chat on WhatsApp"
       >

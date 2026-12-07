@@ -12,7 +12,7 @@ import {
   Minus,
 } from 'lucide-react';
 import { navigate } from '../utils/router';
-import { PRICING_PLANS, RESTAURANT_SIZES } from '../data/siteData';
+import { PRICING_PLANS, RESTAURANT_SIZES, PLAN_CHOICES } from '../data/siteData';
 import SiteFooter from './SiteFooter';
 import BookDemoModal from './BookDemoModal';
 import { FloralCreeperDivider } from './TraditionalMotif';
@@ -34,8 +34,12 @@ const COMPARISON_ROWS = [
 
 export default function PricingPage() {
   const [bookDemoOpen, setBookDemoOpen] = useState(false);
+  const [selectedPlanLabel, setSelectedPlanLabel] = useState(PLAN_CHOICES[0]);
   const [billing, setBilling] = useState('monthly'); // 'monthly' | 'yearly'
-  const goToContact = () => setBookDemoOpen(true);
+  const goToContact = (planChoice = PLAN_CHOICES[0]) => {
+    setSelectedPlanLabel(planChoice);
+    setBookDemoOpen(true);
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-[#f7f8f4]">
@@ -61,7 +65,7 @@ export default function PricingPage() {
               <ArrowLeft className="w-3.5 h-3.5" /> Home
             </button>
             <button
-              onClick={goToContact}
+              onClick={() => goToContact()}
               className="px-4 py-2 rounded-xl gc-btn-orange text-xs font-bold cursor-pointer"
             >
               Book Demo
@@ -164,6 +168,10 @@ export default function PricingPage() {
                   <div>
                     <h2 className="text-xl font-extrabold text-[#183e31]">{plan.name}</h2>
                     <p className="text-[11px] font-semibold text-[#a44513] mt-0.5">{plan.approxSize}</p>
+                    <p className="text-xs text-[#526057] mt-1.5 leading-relaxed">{plan.summary}</p>
+                    <p className="text-[11px] font-bold text-[#175540] bg-[#edf4eb] px-2.5 py-1 rounded-lg mt-2">
+                      {plan.terminals}
+                    </p>
                   </div>
 
                   <div>
@@ -187,7 +195,10 @@ export default function PricingPage() {
                 </div>
 
                 <button
-                  onClick={goToContact}
+                  onClick={() => {
+                    const match = PLAN_CHOICES.find((c) => c.toLowerCase().includes(plan.id)) || PLAN_CHOICES[0];
+                    goToContact(match);
+                  }}
                   className={`w-full py-2.5 rounded-xl font-bold text-xs cursor-pointer transition ${
                     isPremium
                       ? 'gc-btn-orange'
@@ -310,7 +321,12 @@ export default function PricingPage() {
       </main>
 
       <SiteFooter />
-      <BookDemoModal open={bookDemoOpen} onClose={() => setBookDemoOpen(false)} />
+      <BookDemoModal
+        open={bookDemoOpen}
+        onClose={() => setBookDemoOpen(false)}
+        defaultPlan={selectedPlanLabel}
+        source="Pricing Page"
+      />
     </div>
   );
 }

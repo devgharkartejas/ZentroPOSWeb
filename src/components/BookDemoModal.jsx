@@ -1,10 +1,24 @@
-import React, { useState } from 'react';
-import { X, UtensilsCrossed } from 'lucide-react';
-import { CONTACT_INFO } from '../data/siteData';
+import React, { useEffect, useState } from 'react';
+import { X, UtensilsCrossed, Mail } from 'lucide-react';
+import { CONTACT_INFO, PLAN_CHOICES } from '../data/siteData';
+import { trackLeadSilently } from '../utils/leadTracker';
 
-export default function BookDemoModal({ open, onClose }) {
+export default function BookDemoModal({ open, onClose, defaultPlan = PLAN_CHOICES[0], source = 'Book Demo Modal' }) {
   const [recipient, setRecipient] = useState(CONTACT_INFO.phones[0]);
-  const [demoForm, setDemoForm] = useState({ name: '', outlet: '', phone: '', city: '' });
+  const [demoForm, setDemoForm] = useState({
+    name: '',
+    outlet: '',
+    phone: '',
+    email: '',
+    city: '',
+    plan: defaultPlan,
+  });
+
+  useEffect(() => {
+    if (open) {
+      setDemoForm((prev) => ({ ...prev, plan: defaultPlan || PLAN_CHOICES[0] }));
+    }
+  }, [open, defaultPlan]);
 
   if (!open) return null;
 
@@ -39,7 +53,8 @@ export default function BookDemoModal({ open, onClose }) {
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            const message = `Hi Zentro POS, I would like to book a POS demo for "${demoForm.outlet}". Name: ${demoForm.name}. Phone: ${demoForm.phone}. City: ${demoForm.city || 'Not specified'}.`;
+            trackLeadSilently({ ...demoForm, source, channel: 'WhatsApp' });
+            const message = `Hi Zentro POS, I would like to book a POS demo for "${demoForm.outlet}".\nPlan Interest: ${demoForm.plan}\nName: ${demoForm.name}\nPhone: ${demoForm.phone}\nEmail: ${demoForm.email || 'Not specified'}\nCity: ${demoForm.city || 'Not specified'}\n[Source: ${source}]`;
             window.open(`https://wa.me/91${recipient}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
             onClose();
           }}
@@ -93,6 +108,32 @@ export default function BookDemoModal({ open, onClose }) {
             </div>
           </div>
 
+          <div>
+            <label className="block font-bold text-[#183e31] mb-1">Email Address (Optional)</label>
+            <input
+              type="email"
+              placeholder="you@restaurant.com"
+              value={demoForm.email}
+              onChange={(e) => setDemoForm({ ...demoForm, email: e.target.value })}
+              className="w-full p-2.5 rounded-xl border border-[#dce2da] focus:outline-none focus:border-[#175540]"
+            />
+          </div>
+
+          <div>
+            <label className="block font-bold text-[#183e31] mb-1">Select Plan</label>
+            <select
+              value={demoForm.plan}
+              onChange={(e) => setDemoForm({ ...demoForm, plan: e.target.value })}
+              className="w-full p-2.5 rounded-xl border border-[#dce2da] bg-white font-semibold text-[#183e31]"
+            >
+              {PLAN_CHOICES.map((plan) => (
+                <option key={plan} value={plan}>
+                  {plan}
+                </option>
+              ))}
+            </select>
+          </div>
+
           <label className="block font-semibold text-[#526057]">
             Send request to WhatsApp
             <select
@@ -108,9 +149,24 @@ export default function BookDemoModal({ open, onClose }) {
             </select>
           </label>
 
-          <button type="submit" className="w-full py-3 rounded-xl gc-btn-orange font-bold text-sm cursor-pointer">
-            Book Demo on WhatsApp
-          </button>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+            <button type="submit" className="w-full py-3 rounded-xl gc-btn-orange font-bold text-xs sm:text-sm cursor-pointer">
+              Book on WhatsApp
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                trackLeadSilently({ ...demoForm, source, channel: 'Email' });
+                const subject = `Zentro POS Demo Request — ${demoForm.outlet || 'Restaurant'} (${demoForm.plan})`;
+                const body = `Hi Zentro POS,\n\nI would like to book a POS demo.\nPlan Interest: ${demoForm.plan}\nName: ${demoForm.name || '-'}\nRestaurant: ${demoForm.outlet || '-'}\nPhone: ${demoForm.phone || '-'}\nEmail: ${demoForm.email || '-'}\nCity: ${demoForm.city || '-'}\nSource: ${source}`;
+                window.location.href = `mailto:${CONTACT_INFO.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                onClose();
+              }}
+              className="w-full py-3 rounded-xl border border-[#175540] text-[#175540] font-bold text-xs sm:text-sm hover:bg-[#edf4eb] transition cursor-pointer inline-flex items-center justify-center gap-1.5"
+            >
+              <Mail className="w-4 h-4" /> Send via Email
+            </button>
+          </div>
         </form>
       </div>
     </div>
