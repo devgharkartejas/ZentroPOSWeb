@@ -10,7 +10,16 @@ const LEADS_STORAGE_KEY = 'zentro_pos_leads_v1';
  */
 export function trackLeadSilently(lead) {
   const entry = {
-    timestamp: new Date().toISOString(),
+    timestamp: new Date().toLocaleString('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: true,
+    }),
     name: lead.name || '',
     outlet: lead.outlet || '',
     phone: lead.phone || '',
